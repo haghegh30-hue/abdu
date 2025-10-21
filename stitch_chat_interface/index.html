@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Stitch Chat Interface</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#005A9C",
+                        "primary-light": "#4D9DE0",
+                        "background-light": "#F0F2F5",
+                        "background-dark": "#101922",
+                        "text-light": "#343A40",
+                        "text-dark": "#F8F9FA",
+                        "accent": "#00C49A",
+                        "primary-search": "#137fec",
+                        "primary-settings": "#4A90E2"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "Noto Sans Arabic", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #4A90E2;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #4A90E2;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+
+    <div id="chat-view">
+        <div class="relative flex h-screen w-full flex-col overflow-hidden">
+<header class="flex items-center bg-background-light dark:bg-background-dark p-4 shadow-md z-10 border-b border-gray-200 dark:border-gray-700">
+<h1 class="text-xl font-bold text-gray-800 dark:text-white flex-1">مستكشف الملفات</h1>
+<button class="flex items-center justify-center rounded-lg p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined">delete</span>
+</button>
+<button class="flex items-center justify-center rounded-lg p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 ml-2" id="settings-button">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</header>
+<main class="flex-1 overflow-y-auto p-4 space-y-6">
+<div class="flex items-end gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10 shrink-0" data-alt="Chatbot avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD4L5lJmgj0jPskE_CsyjZiyt6i1OaDj9ErNAOT_WZIb_JsxQZSCZPafSVyqpEPqcs5GnGlvpG66WBTIlQO0vT3Fh5BZYLPKy2RdUvtBiMg9_RcdpmaX-PihKgE_HIhIyrSiPpjytqPau9n1CQDnP-E2TlMohhbF6GJhocmmQiZUe-vQ6jsxRsBpkPNazdrzmXI-Djh2MmmyvlFnsmndFynL_yJExDRWpkfPni-V-BnxfBpK0SFfUBzHe6V9UEbX56_WCiQSApV0VE");'></div>
+<div class="flex flex-1 flex-col gap-1 items-start">
+<div class="flex flex-col gap-2">
+<p class="text-sm font-normal text-gray-500 dark:text-gray-400 max-w-[360px]">مستكشف الملفات</p>
+<p class="text-base font-normal leading-normal flex max-w-md rounded-lg p-3 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 shadow">
+                           مرحباً! كيف يمكنني مساعدتك في العثور على ملفاتك وقراءتها اليوم؟ يمكنك أن تطلب مني أشياء مثل "ابحث عن أحدث فاتورة من شركة Acme" أو "لخص اقتراح المشروع من الأسبوع الماضي".
+                        </p>
+</div>
+</div>
+</div>
+<div class="flex justify-end items-end gap-3">
+<div class="flex flex-1 flex-col gap-1 items-end">
+<div class="flex flex-col gap-2 items-end">
+<p class="text-sm font-normal text-gray-500 dark:text-gray-400 max-w-[360px]">أنت</p>
+<p class="text-base font-normal leading-normal flex max-w-md rounded-lg p-3 bg-primary/20 text-gray-800 dark:text-gray-200 shadow">
+                           ابحث عن أحدث فاتورة من شركة Acme
+                        </p>
+</div>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10 shrink-0" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBBmrWX6IsNozUVtFHE3uB91m8EEFw4zVL8BluixZyiJsje52mF7RLLlYGud94Oy8BK-HukWMeHZSMN4r1MvEDaiqPAypg-ugxJgACCQ1EufL2bWKcMqh5bRHOEGMBQ8nj0UqV1ZBQ7CfrKWBZyfbwT9KclxyQPAi4vUxhBcYW5R_lYCLA3i49-lGaiBSsW1RyQ0RXycRnDxROQo7uO4rTheqKkyKNG7j1EjGGmAnjaXNW9xPB8u4-obdl_vCsPq9RH3hsHO9gS4NM");'></div>
+</div>
+<div class="flex items-center justify-center">
+<div class="flex items-center gap-2 text-gray-500 dark:text-gray-400">
+<span>جاري البحث...</span>
+<div class="animate-spin rounded-full h-4 w-4 border-b-2 border-gray-500 dark:border-gray-400"></div>
+</div>
+</div>
+<div class="flex items-end gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10 shrink-0" data-alt="Chatbot avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDo03S6FqeO_-8_NlEJA_Hz3BI2War7Fi55g6S0EDtY3-nr7Mt7ruwbBsuh06_JFitd2uBtBtMYG4De9-JBMaLCEN8dg5dgIFP7kPopvM3I4HbRYbvIzdw-YScm_WqL-oMDHJidfVVWsa9pf3oJG4tf5aAgWhb58tN_v5KjRh9vXK8o0armkJr3eRNUSr4kkGptotrnGr-TwBkLgUWmXVSgwtAf1rXQIoGMifbYEquvCX-TQjAstVNApLrYMRYX40DqwchwzI4-pZU");'></div>
+<div class="flex flex-1 flex-col gap-1 items-start">
+<p class="text-sm font-normal text-gray-500 dark:text-gray-400 max-w-[360px]">مستكشف الملفات</p>
+<div class="flex flex-col gap-2 max-w-md rounded-lg p-3 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 shadow">
+<p class="text-base font-normal leading-normal">
+                            لقد وجدت ملفًا واحدًا:
+                        </p>
+<div class="border rounded-lg p-3 border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/50">
+<div class="flex items-center gap-3">
+<img alt="PDF icon" class="w-12 h-16 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4Ik_Xm2BdDOsV-jSZ8Gp5eVGaJ7BXDPdNcZOn_UxHva-0tpWHNOA7v3Pe8kenm1kV9-vEjYpSZ3gsnm7kqQDVYvgmE8Kwkl2gEOIRj7JPrpsPlD-rX9_YzFEWmavBv11gBsMvP8rvplWyVOjNSejLX5vE7lHMDLqR4Dny-T4PaJZJrJ2truZpj8c-IEzMDpx14l3ecDR6lSQd6xk_-Yg1I6B8HMDQPQfEEoBrSAn3nWgaYNKhzWWDkOnBTmsGfupGa-LT2--BqDY"/>
+<div class="flex-1 text-right">
+<p class="font-semibold text-gray-800 dark:text-white">Acme_Invoice_2023_Q4.pdf</p>
+<p class="text-sm text-gray-500 dark:text-gray-400">/المستندات/الفواتير/</p>
+</div>
+</div>
+<div class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700 flex gap-2">
+<button class="flex items-center justify-center gap-2 flex-1 rounded-md px-3 py-2 text-sm font-medium bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 text-gray-800 dark:text-white" id="open-file-button">
+                                    فتح الملف <span class="material-symbols-outlined text-base">open_in_new</span>
+</button>
+<button class="flex items-center justify-center gap-2 flex-1 rounded-md px-3 py-2 text-sm font-medium bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 text-gray-800 dark:text-white">
+                                    قراءة بصوت عالٍ <span class="material-symbols-outlined text-base">volume_up</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="bg-background-light dark:bg-background-dark p-4 border-t border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center rounded-lg h-12 w-12 bg-accent text-white shadow-md hover:bg-accent/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent disabled:opacity-50">
+<span class="material-symbols-outlined">send</span>
+</button>
+<label class="flex flex-col min-w-0 h-12 flex-1">
+<div class="flex w-full flex-1 items-stretch rounded-full h-full bg-white dark:bg-gray-800 shadow-sm border border-gray-300 dark:border-gray-600">
+<div class="flex items-center justify-center pl-2">
+<button class="flex items-center justify-center p-2 rounded-full text-white bg-red-500 animate-pulse">
+<span class="material-symbols-outlined">mic</span>
+</button>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-full text-gray-800 dark:text-white focus:outline-0 focus:ring-0 border-none bg-transparent h-full placeholder:text-gray-500 dark:placeholder:text-gray-400 px-4 text-base font-normal leading-normal" placeholder="اسألني عن ملف..." value="ابحث عن تقرير المبيعات من الربع الثالث"/>
+</div>
+</label>
+</div>
+</footer>
+</div>
+<div class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center" id="settings-modal">
+<div class="bg-background-light dark:bg-background-dark rounded-xl shadow-lg w-11/12 max-w-md m-4 p-6 text-right">
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-xl font-bold text-gray-800 dark:text-white">الإعدادات</h2>
+<button class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700" id="close-modal">
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-300">close</span>
+</button>
+</div>
+<div class="space-y-6">
+<div>
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" for="greeting-message">رسالة الترحيب</label>
+<textarea class="form-textarea w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:border-primary focus:ring-primary" id="greeting-message" rows="3"></textarea>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" for="voice-options">خيار الصوت</label>
+<select class="form-select w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:border-primary focus:ring-primary" id="voice-options">
+<option>صوت 1 (عربي)</option>
+<option>صوت 2 (عربي)</option>
+<option>Voice 1 (English)</option>
+<option>Voice 2 (English)</option>
+</select>
+</div>
+</div>
+<div class="mt-6 flex justify-end gap-3">
+<button class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 bg-gray-200 dark:bg-gray-700 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600" id="cancel-settings">إلغاء</button>
+<button class="px-4 py-2 text-sm font-medium text-white bg-primary rounded-lg hover:bg-primary/90" id="save-settings">حفظ</button>
+</div>
+</div>
+</div>
+    </div>
+
+    <div id="search-view" class="hidden">
+        <div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10">
+<div class="flex size-12 shrink-0 items-center">
+<span class="material-symbols-outlined text-gray-800 dark:text-white text-2xl" id="back-to-chat-button">arrow_back</span>
+</div>
+<h2 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Search Results</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 bg-transparent text-gray-800 dark:text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+<span class="material-symbols-outlined text-2xl">more_vert</span>
+</button>
+</div>
+</div>
+<div class="px-4 py-3 bg-background-light dark:bg-background-dark sticky top-[76px] z-10">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-gray-500 dark:text-gray-400 flex border-none bg-gray-200 dark:bg-gray-800 items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined text-2xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-gray-900 dark:text-white focus:outline-0 focus:ring-0 border-none bg-gray-200 dark:bg-gray-800 focus:border-none h-full placeholder:text-gray-500 dark:placeholder:text-gray-400 px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Search files" value="Annual Report"/>
+</div>
+</label>
+</div>
+<div class="flex gap-3 p-4 bg-background-light dark:bg-background-dark">
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-gray-200 dark:bg-gray-800 px-3">
+<span class="material-symbols-outlined text-gray-800 dark:text-white text-xl">tune</span>
+<p class="text-gray-800 dark:text-white text-sm font-medium leading-normal">File Type</p>
+<span class="material-symbols-outlined text-gray-800 dark:text-white text-xl">expand_more</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-gray-200 dark:bg-gray-800 px-3">
+<span class="material-symbols-outlined text-gray-800 dark:text-white text-xl">calendar_today</span>
+<p class="text-gray-800 dark:text-white text-sm font-medium leading-normal">Date</p>
+<span class="material-symbols-outlined text-gray-800 dark:text-white text-xl">expand_more</span>
+</button>
+</div>
+<div class="flex-grow px-4 space-y-4 pb-4">
+<div class="flex items-center gap-4 bg-background-light dark:bg-background-dark min-h-[72px] py-2 justify-between">
+<div class="flex items-center gap-4">
+<div class="text-white flex items-center justify-center rounded-lg bg-red-500/80 dark:bg-red-500/50 shrink-0 size-12">
+<span class="material-symbols-outlined text-2xl">picture_as_pdf</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-gray-900 dark:text-white text-base font-medium leading-normal line-clamp-1">Annual_Report_2023.pdf</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal line-clamp-2">1.2 MB | 12/05/2023</p>
+</div>
+</div>
+<div class="shrink-0">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-medium leading-normal w-fit view-file-button">
+<span class="truncate">View</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+    </div>
+
+    <div id="file-view" class="hidden">
+        <div class="relative flex h-screen w-full flex-col">
+<!-- Top Navigation Bar -->
+<div class="flex items-center bg-background-light dark:bg-background-dark p-4 shadow-md z-20">
+<button class="p-2 text-text-light dark:text-text-dark" id="back-to-search-button">
+<span class="material-symbols-outlined text-primary-light">arrow_back</span>
+</button>
+<h2 class="text-lg font-bold flex-1 text-center truncate px-4">Annual_Report_2023.pdf</h2>
+<button class="p-2 text-text-light dark:text-text-dark">
+<span class="material-symbols-outlined text-primary-light">more_vert</span>
+</button>
+</div>
+<!-- Document Viewer -->
+<div class="flex-grow w-full relative overflow-hidden">
+<div class="w-full h-full bg-center bg-no-repeat bg-contain" data-alt="A page from a financial report document with charts and text." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDRCZpS9MGhrFKrHcmK3Apz7-KqBnF1S3lKcKVo2lLj-3jAUjE-SnlmQLxjojWb-7FrZ9mdpKSFZ9qf8_lm6WqVTwZ0NEDnAoCaewgvW1a6UBah6IV0KCBIfiRVauY4tpj8jtdLZEArExEJ2hJFIXKuKJljtp5nXhv3piJtMVqEh8qwdqmgolX8tY4awUq6nTQ5uf4zzfQDl-3A1fWNQdpEnXmJ-ZGD2zuJT__X1LlSTbWiBGU0ob35SH9TmV39IR9qayjU6OgADLY");'>
+<!-- Text Overlay Example -->
+<div class="absolute top-1/4 left-10 right-10 h-12 bg-accent/30 border-l-4 border-accent" data-alt="Highlighted text on the document."></div>
+</div>
+<!-- Floating Action Button -->
+<div class="absolute bottom-24 right-6 z-10">
+<button class="flex items-center justify-center h-16 w-16 rounded-full bg-primary text-white shadow-lg hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-3xl">search</span>
+</button>
+</div>
+</div>
+<!-- Bottom Toolbar -->
+<div class="bg-background-light dark:bg-background-dark p-2 shadow-[0_-2px_5px_-1px_rgba(0,0,0,0.1)] z-20">
+<div class="flex justify-between items-center px-2 py-1">
+<div class="flex items-center gap-4">
+<button class="p-2 text-primary-light rounded-full hover:bg-primary/10">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<span class="text-sm font-medium text-text-light dark:text-text-dark">Page 5 of 20</span>
+<button class="p-2 text-primary-light rounded-full hover:bg-primary/10">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-primary-light rounded-full hover:bg-primary/10">
+<span class="material-symbols-outlined">zoom_in</span>
+</button>
+<button class="p-2 text-primary-light rounded-full hover:bg-primary/10">
+<span class="material-symbols-outlined">zoom_out</span>
+</button>
+</div>
+<button class="flex items-center gap-2 rounded-full h-10 px-4 bg-primary text-white text-sm font-semibold hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-base">article</span>
+<span class="truncate">View Text</span>
+</button>
+</div>
+</div>
+</div>
+    </div>
+
+    <div id="settings-view" class="hidden">
+        <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10">
+<div class="flex size-12 shrink-0 items-center">
+<span class="material-symbols-outlined text-text-light dark:text-text-dark" id="back-to-chat-from-settings-button">arrow_back</span>
+</div>
+<h1 class="text-text-light dark:text-text-dark text-xl font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Settings</h1>
+<div class="size-12 shrink-0"></div>
+</div>
+<div class="flex flex-col gap-6 p-4">
+<section>
+<h2 class="text-text-light dark:text-text-dark text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Scan Directories</h2>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-4 bg-white dark:bg-[#1C2A38] rounded-lg px-4 min-h-14 justify-between">
+<div class="flex items-center gap-4">
+<div class="text-white flex items-center justify-center rounded-lg bg-primary/20 shrink-0 size-10">
+<span class="material-symbols-outlined text-primary">folder</span>
+</div>
+<p class="text-text-light dark:text-text-dark text-base font-normal leading-normal flex-1 truncate">/Documents/Work</p>
+</div>
+<div class="shrink-0">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 px-4 bg-white dark:bg-[#283039] text-text-light dark:text-text-dark text-sm font-medium leading-normal w-fit border border-gray-200 dark:border-gray-700">
+<span class="truncate">Remove</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-white dark:bg-[#1C2A38] rounded-lg px-4 min-h-14 justify-between">
+<div class="flex items-center gap-4">
+<div class="text-white flex items-center justify-center rounded-lg bg-primary/20 shrink-0 size-10">
+<span class="material-symbols-outlined text-primary">folder</span>
+</div>
+<p class="text-text-light dark:text-text-dark text-base font-normal leading-normal flex-1 truncate">/Downloads/Receipts</p>
+</div>
+<div class="shrink-0">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 px-4 bg-white dark:bg-[#283039] text-text-light dark:text-text-dark text-sm font-medium leading-normal w-fit border border-gray-200 dark:border-gray-700">
+<span class="truncate">Remove</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex px-4 py-3">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 flex-1 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Add Directory</span>
+</button>
+</div>
+</section>
+<section>
+<h2 class="text-text-light dark:text-text-dark text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Indexing Frequency</h2>
+<div class="bg-white dark:bg-[#1C2A38] rounded-lg p-4">
+<p class="text-sm text-gray-500 dark:text-gray-400 mb-2">How often should the chatbot scan for new files?</p>
+<select class="w-full bg-gray-100 dark:bg-[#283039] text-text-light dark:text-text-dark border-none rounded-lg focus:ring-primary">
+<option>Daily</option>
+<option selected="">Weekly</option>
+<option>Manual</option>
+</select>
+</div>
+</section>
+<section>
+<h2 class="text-text-light dark:text-text-dark text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Language Preferences</h2>
+<div class="bg-white dark:bg-[#1C2A38] rounded-lg p-4 flex flex-col gap-4">
+<p class="text-sm text-gray-500 dark:text-gray-400 -mb-2">Select languages for text recognition in scanned documents.</p>
+<div class="flex items-center justify-between">
+<label class="text-text-light dark:text-text-dark text-base" for="english-toggle">English</label>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="english-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer" for="english-toggle"></label>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<label class="text-text-light dark:text-text-dark text-base" for="arabic-toggle">Arabic</label>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="arabic-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer" for="arabic-toggle"></label>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="flex-grow"></div>
+<div class="sticky bottom-0 bg-background-light dark:bg-background-dark p-4 flex flex-col gap-2 border-t border-gray-200 dark:border-gray-700">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 flex-1 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Save Changes</span>
+</button>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 flex-1 bg-transparent text-primary text-base font-medium leading-normal tracking-[0.015em]">
+<span class="truncate">Reset to Defaults</span>
+</button>
+</div>
+</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
